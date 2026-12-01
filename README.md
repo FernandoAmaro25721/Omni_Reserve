@@ -59,3 +59,5 @@
 - Actividad 22: Pruebas de integración con xUnit y `WebApplicationFactory<Program>` (`RoomsControllerTests`) verificando respuesta `200 OK` en `GET /api/rooms` y exponiendo `public partial class Program` en `Program.cs`.
 
 - Tarea 22: Pruebas de integración para casos de error (HTTP 404 NotFound y HTTP 400 BadRequest) en `RoomsControllerTests` usando `WebApplicationFactory<Program>`, `Encoding.UTF8` y `application/json`.
+
+- Actividad 23: Aislamiento de base de datos en pruebas de integración mediante `OmniReserveWebApplicationFactory` reemplazando `DbContextOptions<ApplicationDbContext>` por EF Core InMemory con nombre único (`Guid`).
