@@ -52,7 +52,6 @@ builder.Services.AddStackExchangeRedisCache(options =>
     options.InstanceName = "OmniReserve_";
 });
 
-// Rate Limiting global con política de Ventana Fija (Fixed Window)
 builder.Services.AddRateLimiter(options =>
 {
     options.RejectionStatusCode = StatusCodes.Status429TooManyRequests;
@@ -62,7 +61,15 @@ builder.Services.AddRateLimiter(options =>
         opt.PermitLimit = 100;
         opt.Window = TimeSpan.FromMinutes(1);
         opt.QueueProcessingOrder = QueueProcessingOrder.OldestFirst;
-        opt.QueueLimit = 0; // Rechaza inmediatamente el excedente
+        opt.QueueLimit = 0;
+    });
+
+    options.AddFixedWindowLimiter("AuthLimit", opt =>
+    {
+        opt.PermitLimit = 3;
+        opt.Window = TimeSpan.FromSeconds(30);
+        opt.QueueProcessingOrder = QueueProcessingOrder.OldestFirst;
+        opt.QueueLimit = 0;
     });
 });
 
