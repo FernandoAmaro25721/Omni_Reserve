@@ -57,3 +57,5 @@
 - Tarea 21: Política de Rate Limiting anti-fuerza bruta (`AuthLimit`, máximo 3 intentos cada 30 segundos y `QueueLimit = 0`) aplicada al endpoint de inicio de sesión en `UsersController` junto a `GlobalLimit`.
 
 - Actividad 22: Pruebas de integración con xUnit y `WebApplicationFactory<Program>` (`RoomsControllerTests`) verificando respuesta `200 OK` en `GET /api/rooms` y exponiendo `public partial class Program` en `Program.cs`.
+
+- Tarea 22: Pruebas de integración para casos de error (HTTP 404 NotFound y HTTP 400 BadRequest) en `RoomsControllerTests` usando `WebApplicationFactory<Program>`, `Encoding.UTF8` y `application/json`.
