@@ -61,3 +61,5 @@
 - Tarea 22: Pruebas de integración para casos de error (HTTP 404 NotFound y HTTP 400 BadRequest) en `RoomsControllerTests` usando `WebApplicationFactory<Program>`, `Encoding.UTF8` y `application/json`.
 
 - Actividad 23: Aislamiento de base de datos en pruebas de integración mediante `OmniReserveWebApplicationFactory` reemplazando `DbContextOptions<ApplicationDbContext>` por EF Core InMemory con nombre único (`Guid`).
+
+- Tarea 23: Prueba de integración `POST /api/rooms` (`CreateRoom_ReturnsCreatedResponse`) validando `201 Created` y `Location` sobre `OmniReserveWebApplicationFactory` sin afectar la base de datos física.
