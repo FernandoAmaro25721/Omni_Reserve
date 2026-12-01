@@ -1,16 +1,15 @@
 using System.Net;
 using System.Text;
 using System.Text.Json;
-using Microsoft.AspNetCore.Mvc.Testing;
 using Xunit;
 
 namespace OmniReserve.IntegrationTests;
 
-public class RoomsControllerTests : IClassFixture<WebApplicationFactory<Program>>
+public class RoomsControllerTests : IClassFixture<OmniReserveWebApplicationFactory>
 {
-    private readonly WebApplicationFactory<Program> _factory;
+    private readonly OmniReserveWebApplicationFactory _factory;
 
-    public RoomsControllerTests(WebApplicationFactory<Program> factory)
+    public RoomsControllerTests(OmniReserveWebApplicationFactory factory)
     {
         _factory = factory;
     }
