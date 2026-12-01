@@ -1,12 +1,14 @@
 using System.Text;
+using System.Threading.RateLimiting;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
+using Microsoft.AspNetCore.RateLimiting;
+using Microsoft.Extensions.Caching.Distributed;
 using Microsoft.IdentityModel.Tokens;
 using Microsoft.OpenApi.Models;
 using OmniReserve.Api.Middlewares;
 using OmniReserve.Application;
 using OmniReserve.Infrastructure;
 using OmniReserve.Infrastructure.Security;
-using Microsoft.Extensions.Caching.Distributed;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -47,7 +49,21 @@ builder.Services.AddStackExchangeRedisCache(options =>
 {
     options.Configuration = builder.Configuration.GetConnectionString("RedisConnection");
     // Opcional: prefijo para las llaves, muy útil si varios microservicios usan el mismo Redis
-    options.InstanceName = "OmniReserve_"; 
+    options.InstanceName = "OmniReserve_";
+});
+
+// Rate Limiting global con política de Ventana Fija (Fixed Window)
+builder.Services.AddRateLimiter(options =>
+{
+    options.RejectionStatusCode = StatusCodes.Status429TooManyRequests;
+
+    options.AddFixedWindowLimiter("GlobalLimit", opt =>
+    {
+        opt.PermitLimit = 100;
+        opt.Window = TimeSpan.FromMinutes(1);
+        opt.QueueProcessingOrder = QueueProcessingOrder.OldestFirst;
+        opt.QueueLimit = 0; // Rechaza inmediatamente el excedente
+    });
 });
 
 // 2. Registro de capas (Clean Architecture)
@@ -95,6 +111,9 @@ if (app.Environment.IsDevelopment())
 }
 
 app.UseHttpsRedirection();
+
+// Rate Limiter antes de autenticación/autorización y endpoints
+app.UseRateLimiter();
 
 app.UseAuthentication(); // Siempre antes de UseAuthorization()
 app.UseAuthorization();

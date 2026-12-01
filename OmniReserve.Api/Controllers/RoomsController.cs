@@ -7,6 +7,7 @@ namespace OmniReserve.Api.Controllers;
 
 [ApiController]
 [Route("api/[controller]")]
+[EnableRateLimiting("GlobalLimit")]
 public class RoomsController : ControllerBase
 {
     private readonly ISender _sender;
