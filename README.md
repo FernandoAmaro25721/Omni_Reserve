@@ -51,3 +51,5 @@
 - Actividad 20: Configuración del contenedor Redis (redis:alpine en puerto 6379) mediante Docker Compose, cadena RedisConnection en appsettings.json e integración de IDistributedCache con AddStackExchangeRedisCache.
 
 - Tarea 20: Implementación de caché en GetAllRoomsQueryHandler mediante IDistributedCache con patrón Cache-Aside (llave rooms_catalog, consulta a IRoomRepository.GetAllAsync en miss y expiración de 5 minutos con AbsoluteExpirationRelativeToNow).
+
+- Actividad 21: Configuración de Rate Limiting global con política Fixed Window (`GlobalLimit`, 100 peticiones por minuto, `QueueLimit = 0` y respuesta HTTP 429) mediante `app.UseRateLimiter()` aplicado en `RoomsController`.
