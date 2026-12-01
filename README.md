@@ -53,3 +53,5 @@
 - Tarea 20: Implementación de caché en GetAllRoomsQueryHandler mediante IDistributedCache con patrón Cache-Aside (llave rooms_catalog, consulta a IRoomRepository.GetAllAsync en miss y expiración de 5 minutos con AbsoluteExpirationRelativeToNow).
 
 - Actividad 21: Configuración de Rate Limiting global con política Fixed Window (`GlobalLimit`, 100 peticiones por minuto, `QueueLimit = 0` y respuesta HTTP 429) mediante `app.UseRateLimiter()` aplicado en `RoomsController`.
+
+- Tarea 21: Política de Rate Limiting anti-fuerza bruta (`AuthLimit`, máximo 3 intentos cada 30 segundos y `QueueLimit = 0`) aplicada al endpoint de inicio de sesión en `UsersController` junto a `GlobalLimit`.
