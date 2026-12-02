@@ -25,7 +25,7 @@ public class CreateUserCommandHandler : IRequestHandler<CreateUserCommand, Guid>
         string secureHash = _passwordHasher.Hash(request.Password);
 
         // 3. Crear y persistir la entidad User con el hash resultante
-        var user = new User(request.Name, email, secureHash);
+        var user = new User(request.FirstName, request.LastName, email, secureHash);
 
         await _userRepository.AddAsync(user);
 

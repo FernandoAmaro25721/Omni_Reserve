@@ -28,10 +28,11 @@ public class CreateReservationCommandHandler : IRequestHandler<CreateReservation
 
         // 2. Crear y agregar la reserva solo cuando hay disponibilidad
         var reservation = new Reservation(
-            request.RoomId,
             request.UserId,
+            request.RoomId,
             request.StartDate,
-            request.EndDate);
+            request.EndDate,
+            request.TotalPrice);
 
         await _reservationRepository.AddAsync(reservation);
 
