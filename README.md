@@ -73,3 +73,5 @@
 - **Actividad 26 (Docker Multi-Proyecto):** Se creó el `Dockerfile` en la raíz con etapas `base`, `build`, `publish` y `final` sobre .NET 10, junto con `.dockerignore` para evitar copiar `bin/` y `obj/` al contexto de compilación.
 
 - **Tarea 26 (Docker Compose):** Se configuró `docker-compose.yml` con los servicios `db`, `redis` y `api`, sobrescribiendo las cadenas de conexión mediante variables de entorno con doble guion bajo (`__`) y apuntando a los nombres de servicio en lugar de `localhost`.
+
+- **Actividad 27 (GitHub Actions CI):** Se configuró el workflow `.github/workflows/ci.yml` para restaurar dependencias, compilar en `Release` y ejecutar pruebas en .NET 10 ante pushes y pull requests a `main`.
