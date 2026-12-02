@@ -75,3 +75,5 @@
 - **Tarea 26 (Docker Compose):** Se configuró `docker-compose.yml` con los servicios `db`, `redis` y `api`, sobrescribiendo las cadenas de conexión mediante variables de entorno con doble guion bajo (`__`) y apuntando a los nombres de servicio en lugar de `localhost`.
 
 - **Actividad 27 (GitHub Actions CI):** Se configuró el workflow `.github/workflows/ci.yml` para restaurar dependencias, compilar en `Release` y ejecutar pruebas en .NET 10 ante pushes y pull requests a `main`.
+
+- **Tarea 27 (CD a GHCR):** Se extendió el workflow de GitHub Actions con el job `docker-publish` (`needs: build-and-test`, `packages: write`) para compilar el `Dockerfile` y publicar la imagen en `ghcr.io` usando tags en minúsculas.
