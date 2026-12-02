@@ -71,3 +71,5 @@
 - **Actividad 25 (Swagger + JWT):** Se configuró `AddSecurityDefinition` y `AddSecurityRequirement` en Swagger UI para enviar el header `Authorization: Bearer <token>` en las pruebas de endpoints protegidos.
 
 - **Actividad 26 (Docker Multi-Proyecto):** Se creó el `Dockerfile` en la raíz con etapas `base`, `build`, `publish` y `final` sobre .NET 10, junto con `.dockerignore` para evitar copiar `bin/` y `obj/` al contexto de compilación.
+
+- **Tarea 26 (Docker Compose):** Se configuró `docker-compose.yml` con los servicios `db`, `redis` y `api`, sobrescribiendo las cadenas de conexión mediante variables de entorno con doble guion bajo (`__`) y apuntando a los nombres de servicio en lugar de `localhost`.
