@@ -69,3 +69,5 @@
 - Actividad 25: Prueba de integración `POST /api/rooms` (`CreateRoom_ReturnsCreatedResponse`) validando `201 Created` y `Location` sobre `OmniReserveWebApplicationFactory` sin afectar la base de datos física.
 
 - **Actividad 25 (Swagger + JWT):** Se configuró `AddSecurityDefinition` y `AddSecurityRequirement` en Swagger UI para enviar el header `Authorization: Bearer <token>` en las pruebas de endpoints protegidos.
+
+- **Actividad 26 (Docker Multi-Proyecto):** Se creó el `Dockerfile` en la raíz con etapas `base`, `build`, `publish` y `final` sobre .NET 10, junto con `.dockerignore` para evitar copiar `bin/` y `obj/` al contexto de compilación.
