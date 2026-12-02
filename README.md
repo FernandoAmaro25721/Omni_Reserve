@@ -79,3 +79,5 @@
 - **Tarea 27 (CD a GHCR):** Se extendió el workflow de GitHub Actions con el job `docker-publish` (`needs: build-and-test`, `packages: write`) para compilar el `Dockerfile` y publicar la imagen en `ghcr.io` usando tags en minúsculas.
 
 - **Actividad 28 (HealthChecks):** Se configuró el endpoint `/health` con `UIResponseWriter.WriteHealthCheckUIResponse` evaluando PostgreSQL (`AddNpgSql`) y Redis (`AddRedis`) para reportar estado de salud y HTTP 503 ante fallos.
+
+- **Tarea 28 (Serilog Structured Logging):** Se configuró Serilog con `RenderedCompactJsonFormatter` desde el inicio del proceso, `builder.Host.UseSerilog()`, `UseSerilogRequestLogging()` y `Log.CloseAndFlush()` en un bloque `try / catch / finally` para capturar errores críticos de arranque en JSON estructurado.
