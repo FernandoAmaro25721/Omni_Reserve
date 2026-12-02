@@ -77,3 +77,5 @@
 - **Actividad 27 (GitHub Actions CI):** Se configuró el workflow `.github/workflows/ci.yml` para restaurar dependencias, compilar en `Release` y ejecutar pruebas en .NET 10 ante pushes y pull requests a `main`.
 
 - **Tarea 27 (CD a GHCR):** Se extendió el workflow de GitHub Actions con el job `docker-publish` (`needs: build-and-test`, `packages: write`) para compilar el `Dockerfile` y publicar la imagen en `ghcr.io` usando tags en minúsculas.
+
+- **Actividad 28 (HealthChecks):** Se configuró el endpoint `/health` con `UIResponseWriter.WriteHealthCheckUIResponse` evaluando PostgreSQL (`AddNpgSql`) y Redis (`AddRedis`) para reportar estado de salud y HTTP 503 ante fallos.

@@ -10,6 +10,8 @@ using OmniReserve.Api.Middlewares;
 using OmniReserve.Application;
 using OmniReserve.Infrastructure;
 using OmniReserve.Infrastructure.Security;
+using HealthChecks.UI.Client;
+using Microsoft.AspNetCore.Diagnostics.HealthChecks;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -115,6 +117,19 @@ builder.Services
         };
     });
 
+var pgConnectionString = builder.Configuration.GetConnectionString("OmniReserveDb");
+var redisConnectionString = builder.Configuration.GetConnectionString("RedisConnection");
+
+builder.Services.AddHealthChecks()
+    .AddNpgSql(
+        connectionString: pgConnectionString!,
+        name: "OmniReserve_Postgres",
+        tags: new[] { "database", "sql" })
+    .AddRedis(
+        redisConnectionString: redisConnectionString!,
+        name: "OmniReserve_Redis",
+        tags: new[] { "cache", "redis" });
+
 builder.Services.AddAuthorization();
 
 var app = builder.Build();
@@ -137,6 +152,11 @@ app.UseAuthentication(); // Siempre antes de UseAuthorization()
 app.UseAuthorization();
 
 app.MapControllers();
+
+app.MapHealthChecks("/health", new HealthCheckOptions
+{
+    ResponseWriter = UIResponseWriter.WriteHealthCheckUIResponse
+});
 
 app.Run();
 
