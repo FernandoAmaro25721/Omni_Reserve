@@ -1,0 +1,29 @@
+name: OmniReserve Continuous Integration
+
+on:
+  push:
+    branches: [ "main" ]
+  pull_request:
+    branches: [ "main" ]
+
+jobs:
+  build-and-test:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Setup .NET 10 SDK
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 10.0.x
+
+      - name: Restore Dependencies
+        run: dotnet restore OmniReserve.slnx
+
+      - name: Build Solution
+        run: dotnet build OmniReserve.slnx --no-restore -c Release
+
+      - name: Run Tests
+        run: dotnet test OmniReserve.slnx --no-build -c Release --verbosity normal
