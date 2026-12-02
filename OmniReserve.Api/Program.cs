@@ -13,7 +13,7 @@ using OmniReserve.Infrastructure.Security;
 
 var builder = WebApplication.CreateBuilder(args);
 
-// 1. Servicios base del API y Swagger con soporte Bearer JWT
+// 1. Servicios base del API, documentación XML y Swagger con soporte Bearer JWT
 builder.Services.AddControllers();
 builder.Services.AddEndpointsApiExplorer();
 builder.Services.AddSwaggerGen(options =>
@@ -28,6 +28,7 @@ builder.Services.AddSwaggerGen(options =>
     var xmlFilename = $"{Assembly.GetExecutingAssembly().GetName().Name}.xml";
     options.IncludeXmlComments(Path.Combine(AppContext.BaseDirectory, xmlFilename));
 
+    // Definición de seguridad (botón Authorize en Swagger UI)
     options.AddSecurityDefinition("Bearer", new OpenApiSecurityScheme
     {
         Name = "Authorization",
@@ -38,6 +39,7 @@ builder.Services.AddSwaggerGen(options =>
         Description = "Ingresa el token JWT así: Bearer {tu_token}"
     });
 
+    // Requisito global para adjuntar el token automáticamente en las peticiones
     options.AddSecurityRequirement(new OpenApiSecurityRequirement
     {
         {
