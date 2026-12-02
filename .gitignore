@@ -7,4 +7,4 @@
 
 # Archivos de configuración locales que pueden contener credenciales
 appsettings.Development.json
-appsettings.json
+appsettings.json    
