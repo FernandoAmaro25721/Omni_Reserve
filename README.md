@@ -67,3 +67,5 @@
 - **Actividad 24 (Unit Testing — Sad Path):** Se añadieron pruebas unitarias de validación negativa con xUnit y NSubstitute para asegurar que `CreateReservationCommandHandler` lance excepción y no persista registros cuando la habitación no está disponible.
 
 - Actividad 25: Prueba de integración `POST /api/rooms` (`CreateRoom_ReturnsCreatedResponse`) validando `201 Created` y `Location` sobre `OmniReserveWebApplicationFactory` sin afectar la base de datos física.
+
+- **Actividad 25 (Swagger + JWT):** Se configuró `AddSecurityDefinition` y `AddSecurityRequirement` en Swagger UI para enviar el header `Authorization: Bearer <token>` en las pruebas de endpoints protegidos.
