@@ -1,26 +1,41 @@
 services:
-  postgres:
-    image: postgres:16-alpine
-    container_name: omnireserve-postgres
+  # Servicio de Base de Datos
+  db:
+    image: postgres:15-alpine
+    container_name: omnireserve_postgres
     environment:
-      POSTGRES_DB: OmniReserveDb
-      POSTGRES_USER: postgres
-      POSTGRES_PASSWORD: tu_password
+      - POSTGRES_USER=postgres
+      - POSTGRES_PASSWORD=postgres
+      - POSTGRES_DB=OmniReserveDb
     ports:
       - "5432:5432"
     volumes:
       - postgres_data:/var/lib/postgresql/data
-    restart: always
 
+  # Servicio de Caché Distribuida
   redis:
-    image: redis:alpine
-    container_name: omnireserve-redis
+    image: redis:7-alpine
+    container_name: omnireserve_redis
     ports:
       - "6379:6379"
-    volumes:
-      - redis_data:/data
-    restart: always
+
+  # Servicio de la API
+  api:
+    image: omnireserve-api:1.0
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: omnireserve_api
+    depends_on:
+      - db
+      - redis
+    ports:
+      - "8080:8080"
+    environment:
+      # Sobrescribir cadenas de conexión con doble guion bajo (__) y host del servicio Docker
+      - ConnectionStrings__OmniReserveDb=Host=db;Port=5432;Database=OmniReserveDb;Username=postgres;Password=postgres;
+      - ConnectionStrings__RedisConnection=redis:6379
+      - ASPNETCORE_ENVIRONMENT=Development
 
 volumes:
   postgres_data:
-  redis_data:
