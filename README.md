@@ -63,3 +63,5 @@
 - Actividad 23: Aislamiento de base de datos en pruebas de integración mediante `OmniReserveWebApplicationFactory` reemplazando `DbContextOptions<ApplicationDbContext>` por EF Core InMemory con nombre único (`Guid`).
 
 - Tarea 23: Prueba de integración `POST /api/rooms` (`CreateRoom_ReturnsCreatedResponse`) validando `201 Created` y `Location` sobre `OmniReserveWebApplicationFactory` sin afectar la base de datos física.
+
+- **Actividad 24 (Unit Testing — Sad Path):** Se añadieron pruebas unitarias de validación negativa con xUnit y NSubstitute para asegurar que `CreateReservationCommandHandler` lance excepción y no persista registros cuando la habitación no está disponible.
